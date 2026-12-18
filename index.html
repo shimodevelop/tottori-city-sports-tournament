@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>市民スポーツ大会 成績推移</title>
+<meta name="claude:search" content="鳥取市民スポーツ大会（旧・鳥取市民体育祭）の第1回から第69回までの成績をまとめた記録ページ。面影地区の総合順位の推移グラフ、種目別順位の年表、回ごとの総合順位・種目別得点の一覧表、全校区の総合順位の推移表を見られる。白地に黄色の強調、順位を色の濃さで示す表形式。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#101418);--ink:light-dark(#101418,#e9edf0);--slate:light-dark(#5a6672,#9ba7b2);
+--line:light-dark(#dfe4e8,#2a333b);--soft:light-dark(#f3f5f7,#182027);--yel:#ffd84a;
+--r1:#ffd84a;--r1i:#101418;--r2:light-dark(#ffe791,#a88a1e);--r3:light-dark(#fff3c6,#5e4f17);--r4:light-dark(#e7ebef,#26303a);--r6:light-dark(#ffffff,#101418);
+--hl:light-dark(#fff6d1,#3a3212)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,"Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(30px,5vw,50px);line-height:1.1;margin:.2em 0 .3em;font-weight:800;letter-spacing:-.01em}
+h2{font-size:clamp(24px,3.2vw,34px);line-height:1.15;margin:0 0 .35em;font-weight:800}
+p{margin:.4em 0;max-width:70ch}
+.sub{color:var(--slate);font-size:15px}
+nav.scroll{display:flex;gap:6px 18px;padding:10px max(5vw,16px);border-bottom:1px solid var(--line);font-size:15px;white-space:nowrap;background:var(--bg)}
+nav a{color:var(--ink);text-decoration:none;border-bottom:2px solid transparent;padding:6px 0;flex:none}
+nav a:hover{border-color:var(--yel)}
+.scroll{overflow-x:auto}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:0;border-top:2px solid var(--ink);margin-top:18px}
+.fig{padding:12px 16px 14px 0}
+.fig b{display:block;font-size:clamp(30px,4vw,44px);line-height:1.1;font-weight:800}
+.fig span{color:var(--slate);font-size:14px}
+.fig.key b{background:var(--yel);color:#101418;display:inline-block;padding:2px 10px;margin-left:-2px}
+.chartbox{position:relative;margin-top:14px}
+#chart{display:block;width:100%;height:320px}
+#chart text{font:13px Manrope,"Noto Sans JP",sans-serif;fill:var(--slate)}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);padding:8px 11px;font-size:14px;line-height:1.45;border-radius:6px;display:none;max-width:240px;z-index:3}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--slate);margin-top:8px}
+.sw{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:5px;border:1px solid var(--line)}
+section+section{border-top:1px solid var(--line)}
+table{border-collapse:collapse;font-size:14px}
+th,td{padding:5px 7px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--line)}
+th{font-weight:700;color:var(--slate);font-size:13px;vertical-align:bottom}
+th:first-child,td:first-child{text-align:left}
+.mx td,.mx th{padding:0;text-align:center;border:1px solid var(--bg)}
+.mx td{width:34px;min-width:34px;height:30px;font-weight:700;font-size:13px}
+.mx th{padding:4px 2px;font-weight:500;line-height:1.2}
+.mx th small{display:block;color:var(--slate);font-weight:400;font-size:11px}
+.mx th.nm,.mx td.nm{position:sticky;left:0;background:var(--bg);text-align:left;padding:0 10px 0 0;min-width:7.2em;font-weight:700;font-size:14px;z-index:1}
+.r1{background:var(--r1);color:var(--r1i)}.r2{background:var(--r2)}.r3{background:var(--r3)}.r4{background:var(--r4)}.r6{background:var(--r6);color:var(--slate);box-shadow:inset 0 0 0 1px var(--line)}
+.na{color:var(--slate);font-weight:400!important}
+.off{background:repeating-linear-gradient(135deg,var(--soft) 0 4px,transparent 4px 8px)}
+tr.me td{background:var(--hl)}
+tr.me td.nm{background:var(--hl)}
+.mx tr.me td.nm{box-shadow:inset 4px 0 0 var(--yel);padding-left:8px}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 6px}
+select,button{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1.5px solid var(--ink);border-radius:8px;min-height:44px;padding:6px 12px}
+button{cursor:pointer;min-width:44px}
+select:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.yt h3{font-size:19px;margin:22px 0 6px}
+.yt table td .rk{color:var(--slate);font-size:12px;margin-left:3px}
+.yt td.ev{min-width:4.6em}
+.yt td.top{font-weight:800}
+.yt tbody tr:hover td{background:var(--soft)}
+.yt tr.me td,.yt tr.me:hover td{background:var(--hl)}
+.yt td.pos1{box-shadow:inset 0 -3px 0 var(--yel)}
+.note{font-size:14px;color:var(--slate);margin:4px 0;padding-left:1em;text-indent:-1em}
+.dsel{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0 4px}
+.dsel label{font-weight:700}
+.state{padding:22px;background:var(--soft);border-radius:8px;margin-top:12px}
+footer{font-size:14px;color:var(--slate)}
+@media(max-width:600px){#chart{height:260px}table{font-size:13px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="band">
+<div class="wrap">
+<p class="sub">鳥取市民スポーツ大会（旧・鳥取市民体育祭） 第1回〜第69回 成績の記録</p>
+<div class="dsel"><label for="dsel">地区を選ぶ</label><select id="dsel"></select></div>
+<h1 id="headline">面影地区の総合順位、69回の歩み</h1>
+<p id="lede">総合順位はグループ制の年はグループ内の順位。点が高いほど上位です。</p>
+<div class="figs" id="figs"></div>
+<div class="chartbox" id="rank-chart" data-embeddable>
+<svg id="chart" role="img" aria-label="選んだ地区の総合順位の推移グラフ"></svg>
+<div class="tip" id="tip"></div>
+</div>
+<div class="legend">
+<span><i class="sw" style="background:var(--yel)"></i>総合1位</span>
+<span><i class="sw off"></i>順位なし（上位3のみの記録・中止・資料なし）</span>
+</div>
+</div>
+</header>
+<nav class="scroll" aria-label="ページ内">
+<a href="#events">種目別順位の推移</a>
+<a href="#year">年度別 成績一覧</a>
+<a href="#all">全校区 総合順位の推移</a>
+<a href="#about">資料と注記</a>
+</nav>
+<section class="band" id="events">
+<div class="wrap">
+<h2 id="evh">面影地区 種目別順位の推移</h2>
+<div class="dsel"><label for="dsel2">地区を選ぶ</label><select id="dsel2"></select></div>
+<p class="sub">数字はグループ内の種目順位。第2〜12回は上位3位までの記録のみ（3位以内に入っていない回は空欄）。斜線はその年に種目がない回、「・」は不参加、「参」は参加点のみ。右端が最新です。</p>
+<div class="legend">
+<span><i class="sw r1"></i>1位</span><span><i class="sw r2"></i>2位</span><span><i class="sw r3"></i>3位</span><span><i class="sw r4"></i>4〜5位</span><span><i class="sw r6"></i>6位以下</span><span><i class="sw off"></i>記録なし</span>
+</div>
+<div class="scroll" id="evwrap"><table class="mx" id="evmx"></table></div>
+</div>
+</section>
+<section class="band" id="year">
+<div class="wrap">
+<h2>年度別 成績一覧</h2>
+<p class="sub">回を選ぶと、その年の総合順位と各種目の得点（小さい数字は種目順位）を表示します。選んだ地区の行を黄色で示します。</p>
+<div class="ctl">
+<button id="prev" aria-label="前の回">‹</button>
+<select id="ysel" aria-label="回を選ぶ"></select>
+<button id="next" aria-label="次の回">›</button>
+</div>
+<div class="yt" id="ytab"></div>
+</div>
+</section>
+<section class="band" id="all">
+<div class="wrap">
+<h2>全校区 総合順位の推移</h2>
+<p class="sub">各回の総合順位（グループ制の年はグループ内）。セルにカーソルを合わせるとグループと得点が出ます。第2〜12回、第63・64・66回は総合順位の記録がありません。</p>
+<div class="scroll" id="allwrap"><table class="mx" id="allmx"></table></div>
+</div>
+</section>
+<section class="band" id="about">
+<div class="wrap">
+<h2>資料と注記</h2>
+<p>出典は「鳥取市民体育祭総合成績一覧表〔開示請求用〕」各回のPDF（第67〜69回は総合成績一覧表）。スキャン画像から書き起こし、各校区の種目点の合計が原資料の合計得点と一致することを確かめています。</p>
+<p class="note">・第13〜52回の種目順位は、グループ内の得点から算出（同点は同順位）。第53回以降と第67〜69回は原資料の順位を使用。</p>
+<p class="note">・得点が0または空欄の種目は不参加として扱っています。参加点のみ（3点以下）の場合は順位を付けていません。</p>
+<p class="note">・グループ：第18回まではなし、第19〜47回は2グループ、第48回以降は3グループ（A・B・C）。</p>
+<p class="note">・第63・64回（2020・2021年）は新型コロナウイルス感染症のため全競技中止。第66回（2023年）は資料なし。第68回から「鳥取市民スポーツ大会」。</p>
+<p class="note">・種目名は統一して表記（軟式庭球→ソフトテニス、婦人バレー→女子バレーボール など）。</p>
+<footer id="foot"></footer>
+</div>
+</section>
+<script src="data.js"></script>
+<script>
+{
+const D = window.SPORTS_DATA || [];
+let ME = '面影';
+try { ME = localStorage.getItem('sports-district') || ME; } catch (e) {}
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = v => v == null ? '' : (Math.round(v * 1000) % 10 ? v.toFixed(3) : v.toFixed(2));
+const rc = r => r == null ? '' : r === 1 ? 'r1' : r === 2 ? 'r2' : r === 3 ? 'r3' : r <= 5 ? 'r4' : 'r6';
+const ORDER = ['陸上','陸上(青年)','駅伝','水泳','男子バレーボール','女子バレーボール','バスケットボール','軟式野球','ソフトボール','ソフトテニス','テニス','卓球','バドミントン','弓道','相撲','柔道','剣道','ゲートボール','グラウンド・ゴルフ','ペタンク','バウンスボール'];
+const evSort = (a, b) => (ORDER.indexOf(a) + 1 || 99) - (ORDER.indexOf(b) + 1 || 99);
+const grpName = g => g ? g + 'グループ' : '';
+
+/* ---- district list ---- */
+const full = D.filter(y => y.st === 'full');
+const latest = full[full.length - 1];
+const lastSeen = {};
+D.forEach((y, yi) => {
+  if (y.st === 'full') y.r.forEach(r => { lastSeen[r[0]] = yi; });
+  if (y.st === 'top3') Object.values(y.t).flat(2).forEach(n => { if (!(n in lastSeen) || lastSeen[n] < yi) lastSeen[n] = Math.max(lastSeen[n] ?? -1, yi); });
+});
+const curRows = latest.r.slice().sort((a, b) => a[1].localeCompare(b[1]) || a[0].localeCompare(b[0], 'ja'));
+const curNames = curRows.map(r => r[0]);
+const oldNames = Object.keys(lastSeen).filter(n => !curNames.includes(n)).sort((a, b) => lastSeen[b] - lastSeen[a] || a.localeCompare(b, 'ja'));
+if (!(ME in lastSeen)) ME = '面影';
+const opts = `<optgroup label="第${latest.n}回の校区">` + curRows.map(r => `<option value="${esc(r[0])}">${esc(r[0])}（${esc(grpName(r[1]))}）</option>`).join('') + '</optgroup>'
+  + `<optgroup label="過去の校区・旧地区名">` + oldNames.map(n => `<option value="${esc(n)}">${esc(n)}（第${D[lastSeen[n]].n}回まで）</option>`).join('') + '</optgroup>';
+$('dsel').innerHTML = opts; $('dsel2').innerHTML = opts;
+
+/* ---- district history ---- */
+const svg = $('chart'), tip = $('tip');
+let hist = [], ranked = [];
+function calcHist() {
+  hist = D.map(y => {
+    if (y.st !== 'full') return { y, rank: null };
+    const r = y.r.find(x => x[0] === ME);
+    if (!r) return { y, rank: null, absent: true };
+    const size = y.r.filter(x => x[1] === r[1]).length;
+    return { y, rank: r[2], g: r[1], tot: r[3], size };
+  });
+  ranked = hist.filter(h => h.rank != null);
+}
+function renderHead() {
+  const wins = ranked.filter(h => h.rank === 1);
+  let best = 0, cur = 0, prevN = null, bestEnd = null;
+  for (const h of ranked) {
+    const adj = prevN != null && D.slice(D.findIndex(y => y.n === prevN) + 1, D.findIndex(y => y.n === h.y.n)).every(y => y.st !== 'full');
+    cur = h.rank === 1 ? (adj && cur ? cur + 1 : 1) : 0;
+    if (cur > best) { best = cur; bestEnd = h; }
+    prevN = h.y.n;
+  }
+  const last = ranked[ranked.length - 1];
+  if (!last) {
+    $('headline').textContent = `${ME}地区の記録`;
+    $('lede').textContent = '総合順位の記録はありません（第2〜12回の種目別上位3位の記録のみ）。下の種目別順位の表をご覧ください。';
+    $('figs').innerHTML = '';
+    return;
+  }
+  const top = Math.min(...ranked.map(h => h.rank));
+  $('headline').textContent = wins.length ? `${ME}地区、総合1位は通算${wins.length}回` : `${ME}地区の最高順位は${top}位`;
+  $('lede').textContent = `総合順位の記録が残る${ranked.length}回のうち、1位${wins.length}回・3位以内${ranked.filter(h => h.rank <= 3).length}回（グループ制の年はグループ内の順位）。最後の記録は第${last.y.n}回（${last.y.y}年）の${grpName(last.g)}${last.rank}位です。`;
+  const figs = [
+    { k: 1, v: wins.length + '回', t: '総合1位の回数' },
+    { v: ranked.filter(h => h.rank <= 3).length + '回', t: '3位以内に入った回数' },
+    best ? { v: best > 1 ? best + '連覇' : '1回', t: best > 1 ? `最長連続1位（第${bestEnd.y.n}回まで）` : '最長連続1位' } : { v: top + '位', t: '最高順位' },
+    { v: `${last.rank}位`, t: `第${last.y.n}回（${last.y.y}年）${grpName(last.g)} ${last.size}校区中` }
+  ];
+  $('figs').innerHTML = figs.map(f => `<div class="fig${f.k ? ' key' : ''}"><b>${esc(f.v)}</b><span>${esc(f.t)}</span></div>`).join('');
+}
+function drawChart() {
+  const W = svg.clientWidth, H = svg.clientHeight;
+  if (!W) return;
+  const m = { l: 34, r: 10, t: 26, b: 26 };
+  const y0 = D[0].y - .5, y1 = D[D.length - 1].y + .5;
+  const maxR = Math.max(5, ...ranked.map(h => h.rank));
+  const X = yr => m.l + (yr - y0) / (y1 - y0) * (W - m.l - m.r);
+  const Y = r => m.t + (r - 1) / (maxR - 1) * (H - m.t - m.b);
+  const cw = (W - m.l - m.r) / (y1 - y0);
+  let s = '';
+  for (const r of [...new Set([1, 5, 10, 15, 20].filter(r => r < maxR).concat(maxR))]) {
+    s += `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(r)}" y2="${Y(r)}" stroke="var(--line)"/>`;
+    s += `<text x="${m.l - 6}" y="${Y(r) + 4}" text-anchor="end">${r}位</text>`;
+  }
+  for (const h of hist) if (h.rank == null && !h.absent) s += `<rect x="${X(h.y.y) - cw / 2}" y="${m.t}" width="${cw}" height="${H - m.t - m.b}" fill="var(--soft)"/>`;
+  const eras = [[1958, 1975, 'グループなし'], [1976, 2004, '2グループ制'], [2005, 2026, '3グループ制']];
+  for (const [a, b, t] of eras) {
+    s += `<line x1="${X(a) - cw / 2}" x2="${X(a) - cw / 2}" y1="${m.t - 18}" y2="${H - m.b}" stroke="var(--line)" stroke-dasharray="3 3"/>`;
+    if (X(b) - X(a) > 70) s += `<text x="${(X(a) + X(b)) / 2}" y="${m.t - 10}" text-anchor="middle">${t}</text>`;
+  }
+  const step = W < 560 ? 20 : 10;
+  for (let yr = 1960; yr <= 2026; yr += step) s += `<text x="${X(yr)}" y="${H - 6}" text-anchor="middle">${yr}</text>`;
+  let path = '', prev = null;
+  for (const h of hist) {
+    if (h.rank == null) { prev = null; continue; }
+    path += (prev ? 'L' : 'M') + X(h.y.y).toFixed(1) + ' ' + Y(h.rank).toFixed(1);
+    prev = h;
+  }
+  s += `<path d="${path}" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>`;
+  for (const h of ranked) {
+    const w = h.rank === 1;
+    s += `<circle cx="${X(h.y.y)}" cy="${Y(h.rank)}" r="${w ? 6 : 3.5}" fill="${w ? 'var(--yel)' : 'var(--bg)'}" stroke="var(--ink)" stroke-width="${w ? 1.5 : 2}"/>`;
+  }
+  if (!ranked.length) s += `<text x="${W / 2}" y="${H / 2}" text-anchor="middle">総合順位の記録はありません</text>`;
+  svg.innerHTML = s;
+  svg.onpointermove = e => {
+    const bx = svg.getBoundingClientRect();
+    const yr = y0 + (e.clientX - bx.left - m.l) / (W - m.l - m.r) * (y1 - y0);
+    const h = hist.reduce((a, b) => Math.abs(b.y.y - yr) < Math.abs(a.y.y - yr) ? b : a);
+    let t = `<b>${esc(h.y.l)}</b><br>`;
+    if (h.rank != null) t += `${esc(grpName(h.g))}${h.g ? ' ' : ''}${h.rank}位／${h.size}校区<br>合計 ${esc(fmt(h.tot))}点`;
+    else t += h.absent ? 'この回の記録なし' : h.y.st === 'top3' ? '上位3位のみの記録（総合順位なし）' : h.y.st === 'canceled' ? '全競技中止' : '資料なし';
+    tip.innerHTML = t; tip.style.display = 'block';
+    const px = X(h.y.y), py = h.rank != null ? Y(h.rank) : H / 2;
+    tip.style.left = Math.min(Math.max(px - tip.offsetWidth / 2, 0), W - tip.offsetWidth) + 'px';
+    tip.style.top = (py > H / 2 ? py - tip.offsetHeight - 12 : py + 14) + 'px';
+  };
+  svg.onpointerleave = () => { tip.style.display = 'none'; };
+}
+const ro = new ResizeObserver(drawChart);
+ro.observe(svg);
+
+/* ---- event matrix ---- */
+const held = D.filter(y => y.st === 'full' || y.st === 'top3');
+const evs = [...new Set(held.flatMap(y => y.ev))].sort(evSort);
+function meEvent(y, e) {
+  const i = y.ev.indexOf(e);
+  if (i < 0) return { held: false };
+  if (y.st === 'top3') {
+    const t = y.t[e];
+    if (!t || t.every(p => !p.length)) return { held: false };
+    const p = t.findIndex(p => p.includes(ME));
+    return { held: true, top3: true, rank: p >= 0 ? p + 1 : null };
+  }
+  const r = y.r.find(x => x[0] === ME);
+  if (!r) return { held: false };
+  const anyone = y.r.some(x => x[1] === r[1] && x[4][i] != null);
+  if (!anyone) return { held: false };
+  return { held: true, rank: r[5][i], score: r[4][i], mark: r[6] && r[6][i] };
+}
+function renderEvents() {
+  $('evh').textContent = `${ME}地区 種目別順位の推移`;
+  const cols = held.filter(y => y.st === 'top3' || y.r.some(x => x[0] === ME));
+  const rows = evs.filter(e => cols.some(y => { const c = meEvent(y, e); return c.held; }));
+  let h = '<thead><tr><th class="nm">種目</th>' + cols.map(y => `<th title="${esc(y.l)}">${y.n}<small>${String(y.y).slice(2)}</small></th>`).join('') + '</tr></thead><tbody>';
+  for (const e of rows) {
+    h += `<tr><td class="nm">${esc(e)}</td>`;
+    for (const y of cols) {
+      const c = meEvent(y, e);
+      if (!c.held) { h += '<td class="off"></td>'; continue; }
+      const tt = `${y.l} ${e}` + (c.rank ? ` ${c.rank}位` : c.top3 ? ' 上位3位外または不参加' : c.score ? ' 参加点のみ' : ' 不参加') + (c.score != null ? `（${fmt(c.score)}点）` : '') + (c.mark ? ' ' + c.mark : '');
+      h += c.rank ? `<td class="${rc(c.rank)}" title="${esc(tt)}">${c.rank}</td>` : `<td class="na" title="${esc(tt)}">${c.top3 ? '' : c.score ? '参' : '・'}</td>`;
+    }
+    h += '</tr>';
+  }
+  $('evmx').innerHTML = h + '</tbody>';
+  const w = $('evwrap'); w.scrollLeft = w.scrollWidth;
+}
+
+/* ---- year browser ---- */
+const sel = $('ysel');
+sel.innerHTML = D.map(y => `<option value="${y.n}">${esc(y.l)}${y.st === 'top3' ? '　上位3位のみ' : y.st === 'canceled' ? '　中止' : y.st === 'missing' ? '　資料なし' : ''}</option>`).join('');
+function showYear(n) {
+  const y = D.find(v => v.n === +n) || D[D.length - 1];
+  sel.value = y.n;
+  let h = `<h3>${esc(y.nm)} ${esc(y.l)}</h3>` + y.nt.map(t => `<p class="note">※${esc(t)}</p>`).join('');
+  if (y.st === 'canceled' || y.st === 'missing') h += `<div class="state">${y.st === 'canceled' ? 'この回は全競技中止のため成績はありません。' : 'この回の成績資料は見つかっていません。'}</div>`;
+  if (y.st === 'top3') {
+    h += '<div class="scroll"><table><thead><tr><th>種目</th><th style="text-align:left">1位</th><th style="text-align:left">2位</th><th style="text-align:left">3位</th></tr></thead><tbody>';
+    for (const e of [...y.ev].sort(evSort)) {
+      const t = y.t[e];
+      h += `<tr><td>${esc(e)}</td>` + t.map(p => `<td style="text-align:left">${p.length ? p.map(x => x === ME ? `<b style="background:var(--yel);color:#101418;padding:0 4px">${esc(x)}</b>` : esc(x)).join('・') : '—'}</td>`).join('') + '</tr>';
+    }
+    h += '</tbody></table></div>';
+  }
+  if (y.st === 'full') {
+    const groups = [...new Set(y.r.map(r => r[1]))].sort();
+    for (const g of groups) {
+      const rows = y.r.filter(r => r[1] === g).sort((a, b) => (a[2] ?? 99) - (b[2] ?? 99) || (b[3] ?? 0) - (a[3] ?? 0));
+      const ei = y.ev.map((e, i) => [e, i]).filter(([e, i]) => rows.some(r => r[4][i] != null));
+      if (g) h += `<h3>${esc(grpName(g))}（${rows.length}校区）</h3>`;
+      h += `<div class="scroll"><table><thead><tr><th>校区</th><th>総合順位</th><th>合計得点</th>${ei.map(([e]) => `<th>${esc(e)}</th>`).join('')}</tr></thead><tbody>`;
+      for (const r of rows) {
+        h += `<tr${r[0] === ME ? ' class="me"' : ''}><td><b>${esc(r[0])}</b></td><td class="top${r[2] === 1 ? ' pos1' : ''}">${r[2] ?? '—'}</td><td>${esc(fmt(r[3]))}</td>`;
+        h += ei.map(([e, i]) => {
+          const s = r[4][i], k = r[5][i], mk = r[6] && r[6][i];
+          return s == null ? '<td class="ev na">—</td>' : `<td class="ev${k === 1 ? ' pos1' : ''}">${esc(fmt(s))}${mk ? esc(mk === '棄権' ? '' : mk) : ''}<span class="rk">${k ? k + '位' : mk === '棄権' ? '棄権' : ''}</span></td>`;
+        }).join('') + '</tr>';
+      }
+      h += '</tbody></table></div>';
+    }
+  }
+  $('ytab').innerHTML = h;
+  $('prev').disabled = y === D[0]; $('next').disabled = y === D[D.length - 1];
+}
+sel.addEventListener('change', () => { showYear(sel.value); history.replaceState(null, '', '#y' + sel.value); });
+const stepY = d => { const i = D.findIndex(y => y.n === +sel.value) + d; if (D[i]) { showYear(D[i].n); history.replaceState(null, '', '#y' + D[i].n); } };
+$('prev').addEventListener('click', () => stepY(-1));
+$('next').addEventListener('click', () => stepY(1));
+function fromHash() {
+  const m = /^#y(\d+)$/.exec(location.hash);
+  showYear(m ? m[1] : D[D.length - 1].n);
+  if (m) $('year').scrollIntoView();
+}
+addEventListener('hashchange', fromHash);
+fromHash();
+
+/* ---- all districts matrix ---- */
+const info = {};
+full.forEach(y => y.r.forEach(r => { (info[r[0]] ||= {})[y.n] = r; }));
+const allNames = Object.keys(info).sort((a, b) => {
+  const ra = info[a][latest.n], rb = info[b][latest.n];
+  if (ra && rb) return ra[1].localeCompare(rb[1]) || (ra[2] ?? 99) - (rb[2] ?? 99);
+  if (ra || rb) return ra ? -1 : 1;
+  return lastSeen[b] - lastSeen[a] || a.localeCompare(b, 'ja');
+});
+function renderAll() {
+  let h = '<thead><tr><th class="nm">校区</th>' + full.map(y => `<th title="${esc(y.l)}">${y.n}<small>${String(y.y).slice(2)}</small></th>`).join('') + '</tr></thead><tbody>';
+  for (const nm of allNames) {
+    h += `<tr${nm === ME ? ' class="me"' : ''}><td class="nm">${esc(nm)}</td>`;
+    for (const y of full) {
+      const r = info[nm][y.n];
+      if (!r) { h += '<td></td>'; continue; }
+      const tt = `${y.l} ${nm} ${r[1] ? grpName(r[1]) + ' ' : ''}${r[2] ?? '—'}位 合計${fmt(r[3])}点`;
+      h += `<td class="${rc(r[2])}" title="${esc(tt)}">${r[2] ?? ''}</td>`;
+    }
+    h += '</tr>';
+  }
+  const w = $('allwrap'), sl = w.scrollLeft;
+  $('allmx').innerHTML = h + '</tbody>';
+  w.scrollLeft = sl || w.scrollWidth;
+}
+
+/* ---- district switch ---- */
+function setDistrict(n, save) {
+  ME = n;
+  $('dsel').value = n; $('dsel2').value = n;
+  if (save) try { localStorage.setItem('sports-district', n); } catch (e) {}
+  calcHist(); renderHead(); drawChart(); renderEvents(); renderAll();
+  showYear(sel.value);
+}
+$('dsel').addEventListener('change', e => setDistrict(e.target.value, true));
+$('dsel2').addEventListener('change', e => setDistrict(e.target.value, true));
+setDistrict(ME, false);
+
+$('foot').textContent = `収録：第1〜69回のうち、総合成績あり ${D.filter(y => y.st === 'full').length}回／上位3位のみ ${D.filter(y => y.st === 'top3').length}回／中止 ${D.filter(y => y.st === 'canceled').length}回／資料なし ${D.filter(y => y.st === 'missing').length}回。`;
+
+addEventListener('claude:export', e => {
+  const rows = [];
+  for (const y of D) if (y.st === 'full') for (const r of y.r) rows.push({ 回: y.n, 年: y.y, グループ: r[1], 総合順位: r[2] ?? '', 校区: r[0], 合計得点: fmt(r[3]) });
+  e.detail.setRows('#ytab', rows);
+});
+}
+</script>
+</body>
+</html>
